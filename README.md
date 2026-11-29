@@ -42,7 +42,7 @@ A full-stack web application built with **PHP**, **MySQL**, **HTML5**, and **CSS
 
 * **Backend:** PHP
 
-* **Database:** MySQL / MariaDB
+* **Database:** OracleSQL
 
 * **Web Server:** Apache (via XAMPP, WAMP, MAMP, or LAMP)
 
