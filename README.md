@@ -77,7 +77,7 @@ Make sure you have a local development server stack installed on your machine wi
 1. **Clone the repository:**
 
    ```
-   git clone https://github.com/<nitunkrishna>/Full-Stack-Student-DB.git
+   git clone https://github.com/nitunkrishna/Full-Stack-Student-DB.git
    
    ```
 
