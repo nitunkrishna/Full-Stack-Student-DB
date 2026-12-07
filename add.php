@@ -1,7 +1,7 @@
 <?php
-$username = "Your_Oracle_SQL_Username";
-$password = "Your_Oracle_SQL_Password";
-$connection_string = "DB_Connection";
+$username = "YOUR_USERNAME";
+$password = "YOUR_DB_PASSWORD";
+$connection_string = "localhost:1521/FREEPDB1";
 $conn = oci_connect($username, $password, $connection_string, "AL32UTF8");
 
 if (!$conn){
@@ -14,6 +14,7 @@ $messageType = "";
 if ($_SERVER["REQUEST_METHOD"] == "POST"){
     $id = trim($_POST["ID"] ?? "");
     $name = trim($_POST["Name"] ?? "");
+    $country = $_POST["Country"] ?? "";
     $gender = $_POST["Gender"] ?? "";
     $dept = $_POST["Dept"] ?? "";
     $cgpa = $_POST["CGPA"] ?? "";
@@ -21,8 +22,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
     try{
         if ($id == "" ||
             $name == "" ||
+            $country == "" ||
             !in_array($gender, ["M", "F"], true) ||
             !in_array($dept, ["CSE", "ICT", "TE", "ME"], true) ||
+            !in_array($country, ["BD", "IN", "SL", "PAK"], true) ||
             !is_numeric($cgpa) ||
             $cgpa < 0 ||
             $cgpa > 4 ||
@@ -43,13 +46,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
         else{
             $sql = "
                 BEGIN
-                    insert_sp(:p_ID, :p_Name, :p_Gender, :p_Dept, :p_CGPA);
+                    insert_sp(:p_ID, :p_Name, :p_Gender, :p_Country, :p_Dept, :p_CGPA);
                 END;
             ";
             $stid = oci_parse($conn, $sql);
             oci_bind_by_name($stid, ":p_ID", $id, 8);
             oci_bind_by_name($stid, ":p_Name", $name, 50);
             oci_bind_by_name($stid, ":p_Gender", $gender, 2);
+            oci_bind_by_name($stid, ":p_Country", $country, 50);
             oci_bind_by_name($stid, ":p_Dept", $dept, 5);
             oci_bind_by_name($stid, ":p_CGPA", $cgpa);
 
@@ -114,6 +118,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
                 <label>
                     <input type="radio" name="Gender" value="F"> Female </label>
             </div>
+
+            <label>Country</label>
+             <select name="Country" required>
+                <option value="">Select Country</option>
+                <option value="BD">Bangladesh</option>
+                <option value="IN">India</option>
+                <option value="SL">Sri-Lanka</option>
+                <option value="PAK">Pakistan</option>
+            </select>
+
             <label>Department</label>
             <select name="Dept" required>
                 <option value="">Select Department</option>
@@ -122,6 +136,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST"){
                 <option value="TE">Textile Engineering</option>
                 <option value="ME">Mechanical Engineering</option>
             </select>
+            
             <label>CGPA</label>
             <input type="number" name="CGPA" step="0.01" min="0" max="4" required>
             <button type="submit" class="action-btn">ADD</button>
